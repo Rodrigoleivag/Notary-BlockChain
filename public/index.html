@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notary Blockchain MVP</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <h1>Notary Blockchain MVP</h1>
+        <p>Certifica documentos con blockchain y verifica su existencia con evidencia inmutable.</p>
+      </div>
+      <div class="hero-meta">
+        <span>Fase 1</span>
+        <span>Login + Registro</span>
+        <span>Roles: Usuario / Notario</span>
+      </div>
+    </header>
+
+    <section id="auth-section" class="grid-2">
+      <div class="panel">
+        <h2>Iniciar sesión</h2>
+        <input id="login-email" type="email" placeholder="Email" />
+        <input id="login-password" type="password" placeholder="Contraseña" />
+        <button id="login-button">Iniciar sesión</button>
+        <button id="google-login-button" class="google-button">Iniciar con Google</button>
+      </div>
+      <div class="panel">
+        <h2>Registrar usuario</h2>
+        <input id="register-email" type="email" placeholder="Email" />
+        <input id="register-password" type="password" placeholder="Contraseña" />
+        <select id="register-role">
+          <option value="user">Usuario</option>
+          <option value="notary">Notario</option>
+        </select>
+        <input id="register-admin-key" type="text" placeholder="Clave admin para notario" class="hidden" />
+        <button id="register-button">Registrar</button>
+        <pre id="auth-result"></pre>
+      </div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="top-bar">
+        <div>
+          <p id="user-info"></p>
+          <p class="hint">Tu token se guarda localmente solo en este navegador.</p>
+        </div>
+        <button id="logout-button">Cerrar sesión</button>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel">
+          <h2>Registrar documento</h2>
+          <p class="small">Solo <strong>notarios</strong> pueden certificar documentos.</p>
+          <input id="file-input" type="file" />
+          <button id="upload-button">Subir y registrar</button>
+          <p id="upload-warning" class="small warning hidden">Solo notarios pueden certificar documentos. Si necesitas certificar, solicita el rol notario.</p>
+          <pre id="upload-result"></pre>
+        </div>
+
+        <div class="panel">
+          <h2>Verificar documento</h2>
+          <input id="verify-file-input" type="file" />
+          <button id="verify-file-button">Verificar archivo</button>
+          <div class="divider">o</div>
+          <input id="verify-hash-input" type="text" placeholder="Hash SHA-256" />
+          <button id="verify-hash-button">Verificar hash</button>
+          <pre id="verify-result"></pre>
+        </div>
+
+        <div class="panel">
+          <h2>Documentos registrados</h2>
+          <button id="refresh-list-button">Actualizar lista</button>
+          <div id="documents-container"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
